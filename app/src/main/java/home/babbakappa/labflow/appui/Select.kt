@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Menu
@@ -35,10 +36,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import home.babbakappa.labflow.database.database.TaskEntity
+import home.babbakappa.labflow.ui.theme.AppTheme
 
 @Composable
 fun SelectScreen(
@@ -121,37 +124,45 @@ fun SubjectItem(
                 onClickItem(name)
             }
         )
-        .padding(8.dp)
+        .padding(8.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = AppTheme.colors.primaryContainer)
     ) {
 
-        Row (
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(16.dp)
-        ) {
+        Column() {
 
-            Text(name, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            Row (
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(16.dp)
+            ) {
 
-            Column()
-            {
-                IconButton(
-                    onClick = { menuIsOpened = !menuIsOpened }
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.MoreVert,
-                        contentDescription = null
+                Text(name, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+
+                Column()
+                {
+                    IconButton(
+                        onClick = { menuIsOpened = !menuIsOpened }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.MoreVert,
+                            contentDescription = null
+                        )
+                    }
+                    ThreeDotsMenu(
+                        menuIsOpened,
+                        onDeleteSubject = {
+                            onDeleteSubject(name)
+                        },
+                        onClose = {
+                            menuIsOpened = !menuIsOpened
+                        }
                     )
                 }
-                ThreeDotsMenu(
-                    menuIsOpened,
-                    onDeleteSubject = {
-                        onDeleteSubject(name)
-                    },
-                    onClose = {
-                        menuIsOpened = !menuIsOpened
-                    }
-                )
+
             }
+
+
 
         }
 

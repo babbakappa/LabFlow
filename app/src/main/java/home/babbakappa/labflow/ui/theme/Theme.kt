@@ -1,58 +1,106 @@
 package home.babbakappa.labflow.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+// 1. Описываем вашу кастомную палитру
+@Immutable
+data class AppColors(
+    val primary: Color,
+    val onPrimary: Color,
+    val primaryContainer: Color,
+    val secondary: Color,
+    val background: Color,
+    val surface: Color,
+    val gridBorder: Color, // Специальный цвет для рамок ячеек/карточек
+    val textPrimary: Color,
+    val textSecondary: Color,
+    val error: Color,
+    val isLight: Boolean
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+// 2. Задаем цвета для светлой и темной темы
+val LightAppColors = AppColors(
+    primary = ExcelGreenPrimaryLight,
     onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    primaryContainer = ExcelGreenContainerLight,
+    secondary = ExcelGreenSecondaryLight,
+    background = LightBackground,
+    surface = LightSurface,
+    gridBorder = LightGridBorder,
+    textPrimary = LightTextPrimary,
+    textSecondary = LightTextSecondary,
+    error = ErrorRedLight,
+    isLight = true
+)
+
+val DarkAppColors = AppColors(
+    primary = ExcelGreenPrimaryDark,
+    onPrimary = Color(0xFF00391C),
+    primaryContainer = ExcelGreenContainerDark,
+    secondary = ExcelGreenSecondaryDark,
+    background = DarkBackground,
+    surface = DarkSurface,
+    gridBorder = DarkGridBorder,
+    textPrimary = DarkTextPrimary,
+    textSecondary = DarkTextSecondary,
+    error = ErrorRedDark,
+    isLight = false
+)
+
+// 3. Создаем CompositionLocal для доступа к цветам из любого места
+val LocalAppColors = staticCompositionLocalOf { LightAppColors }
+
+// 4. Объект для удобного вызова AppTheme.colors.background
+object AppTheme {
+    val colors: AppColors
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalAppColors.current
+}
+
+// Стандартные схемы Material3 (чтобы системные кнопки и поля ввода тоже были зелеными)
+private val MaterialLightColorScheme = lightColorScheme(
+    primary = ExcelGreenPrimaryLight,
+    onPrimary = Color.White,
+    primaryContainer = ExcelGreenContainerLight,
+    secondary = ExcelGreenSecondaryLight,
+    background = LightBackground,
+    surface = LightSurface,
+    error = ErrorRedLight
+)
+
+private val MaterialDarkColorScheme = darkColorScheme(
+    primary = ExcelGreenPrimaryDark,
+    onPrimary = Color(0xFF00391C),
+    primaryContainer = ExcelGreenContainerDark,
+    secondary = ExcelGreenSecondaryDark,
+    background = DarkBackground,
+    surface = DarkSurface,
+    error = ErrorRedDark
 )
 
 @Composable
 fun LabFlowTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
+    val appColors = if (darkTheme) DarkAppColors else LightAppColors
+    val materialColorScheme = if (darkTheme) MaterialDarkColorScheme else MaterialLightColorScheme
 
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    CompositionLocalProvider(LocalAppColors provides appColors) {
+        MaterialTheme(
+            colorScheme = materialColorScheme,
+            typography = Typography,
+            content = content
+        )
     }
-
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
 }
