@@ -51,6 +51,8 @@ fun MainHub(vm: AppViewModel, onCloseApp: () -> Unit) {
         UIState.SELECT_SCREEN -> {
             SelectScreen(
                 names,
+                tasks,
+                currentCount,
                 onClickItem = { newName ->
                     vm.changeCurrentSubject(context, newName)
                     vm.changeUIState(UIState.SUBJECT_SCREEN)

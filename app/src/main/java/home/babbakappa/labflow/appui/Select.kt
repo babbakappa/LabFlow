@@ -46,6 +46,8 @@ import home.babbakappa.labflow.ui.theme.AppTheme
 @Composable
 fun SelectScreen(
     names: List<String>,
+    tasks: List<TaskEntity>,
+    doneCount: Int,
     onClickItem: (String) -> Unit,
     onClickBack: () -> Unit,
     onDeleteSubject: (String) -> Unit,
@@ -76,6 +78,8 @@ fun SelectScreen(
                     items(names) { name ->
                         SubjectItem(
                             name,
+                            tasks.size,
+                            doneCount,
                             onClickItem = {
                                     taken -> onClickItem(taken)
                             },
@@ -110,6 +114,8 @@ fun EmptyScreen() {
 @Composable
 fun SubjectItem(
     name: String,
+    totalCount: Int,
+    doneCount: Int,
     onClickItem: (String) -> Unit,
     onDeleteSubject: (String) -> Unit
 ) {
@@ -129,40 +135,34 @@ fun SubjectItem(
         colors = CardDefaults.cardColors(containerColor = AppTheme.colors.primaryContainer)
     ) {
 
-        Column() {
+        Row (
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(16.dp)
+        ) {
 
-            Row (
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(16.dp)
-            ) {
+            Text(name, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
 
-                Text(name, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-
-                Column()
-                {
-                    IconButton(
-                        onClick = { menuIsOpened = !menuIsOpened }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.MoreVert,
-                            contentDescription = null
-                        )
-                    }
-                    ThreeDotsMenu(
-                        menuIsOpened,
-                        onDeleteSubject = {
-                            onDeleteSubject(name)
-                        },
-                        onClose = {
-                            menuIsOpened = !menuIsOpened
-                        }
+            Column()
+            {
+                IconButton(
+                    onClick = { menuIsOpened = !menuIsOpened }
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.MoreVert,
+                        contentDescription = null
                     )
                 }
-
+                ThreeDotsMenu(
+                    menuIsOpened,
+                    onDeleteSubject = {
+                        onDeleteSubject(name)
+                    },
+                    onClose = {
+                        menuIsOpened = !menuIsOpened
+                    }
+                )
             }
-
-
 
         }
 
