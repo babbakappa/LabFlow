@@ -60,4 +60,7 @@ interface DatabaseDAO {
     @Query("UPDATE tasks SET done = :newResult WHERE id == :id")
     suspend fun changeResult(newResult: Boolean, id: Long)
 
+    @Query("UPDATE tasks SET subject_name = :newName WHERE subject_name = :oldName")
+    fun changeSubjectName(oldName: String, newName: String)
+
 }

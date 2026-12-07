@@ -26,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ColorScheme
@@ -62,15 +63,6 @@ import home.babbakappa.labflow.tools.whatToShowInGrade
 import home.babbakappa.labflow.tools.whatToShowInResult
 import home.babbakappa.labflow.tools.whatToShowInStep
 
-val DEFAULT_BOX_HEIGHT = 64.dp
-val DEFAULT_BOX_WIDTH = 64.dp
-val DESCRIPTION_BOX_HEIGHT = 64.dp
-val DESCRIPTION_BOX_WIDTH = 64.dp * 5f
-val CORNER_DEGREE = 12.dp
-val BOX_BORDER_WIDTH = 1.dp
-
-val RESULT_BOX_WIDTH = (64 + 24).dp
-
 @Composable
 fun SubjectScreen(
     currentTasks: List<TaskEntity>,
@@ -98,63 +90,91 @@ fun SubjectScreen(
         }
     }
 
+    var editorMode by remember { mutableStateOf(false) }
 
-    Surface(
-        modifier = Modifier
-            .fillMaxSize()
-    ) {
-        Column(
-            modifier = Modifier.systemBarsPadding(),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+    if (!editorMode) {
+        Surface(
+            modifier = Modifier
+                .fillMaxSize()
         ) {
-
-            DefaultScreenHead(
-                subjectName,
-                onClickBack
-            )
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .fillMaxHeight(0.9f)
-                    .horizontalScroll(scrollStateHorizontal)
-                    .padding(horizontal = 16.dp)
+            Column(
+                modifier = Modifier.systemBarsPadding()
             ) {
-                Column(modifier = Modifier.fillMaxHeight()) {
-                    // Шапка таблицы
-                    currentTasks.firstOrNull()?.let { firstTask ->
-                        ThingAboveOneLine(
-                            task = firstTask,
-                            currentHeaders = currentHeaders,
-                            onChangedHeaders = { newList -> onChangeHeaders(newList) }
-                        )
-                    }
 
-                    // Отступ между шапкой и контентом таблицы
-                    Box(modifier = Modifier.height(8.dp))
+                DefaultScreenHead(
+                    subjectName,
+                    onClickBack,
+                )
 
-                    // Строки таблицы
-                    LazyColumn(
-                        modifier = Modifier.fillMaxWidth(0.8f),
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
-                        items(currentTasks) { task ->
-                            OneLine(
-                                task,
-                                onChangedStatus = onChangedStatus,
-                                onChangedNumber = onChangedNumber,
-                                onChangedDescription = onChangedDescription,
-                                onChangedGrade = onChangedGrade,
-                                onChangedResult = onChangedResult
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .fillMaxHeight(0.9f)
+                        .horizontalScroll(scrollStateHorizontal)
+                        .padding(horizontal = 16.dp)
+                        .weight(1f)
+                ) {
+                    Column(modifier = Modifier.fillMaxHeight()) {
+                        // Шапка таблицы
+                        currentTasks.firstOrNull()?.let { firstTask ->
+                            ThingAboveOneLine(
+                                task = firstTask,
+                                currentHeaders = currentHeaders,
+                                onChangedHeaders = { newList -> onChangeHeaders(newList) }
                             )
                         }
-                    }
 
+                        // Отступ между шапкой и контентом таблицы
+                        Box(modifier = Modifier.height(8.dp))
+
+                        // Строки таблицы
+                        LazyColumn(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            items(currentTasks) { task ->
+                                OneLine(
+                                    task,
+                                    onChangedStatus = onChangedStatus,
+                                    onChangedNumber = onChangedNumber,
+                                    onChangedDescription = onChangedDescription,
+                                    onChangedGrade = onChangedGrade,
+                                    onChangedResult = onChangedResult
+                                )
+                            }
+                        }
+
+                    }
                 }
+
+                ThingUnderTheTable(percentage, onTurnEditorMode = { editorMode = true })
+
             }
 
-            ThingUnderTheTable(percentage)
+        }
+    }
+    else {
 
+        Editor(
+            onClickBack = onClickBack
+        )
+
+    }
+
+}
+
+@Composable
+fun Editor(
+    onClickBack: () -> Unit
+) {
+    Surface(
+        modifier = Modifier.fillMaxSize()
+    ) {
+
+        Column(
+            modifier = Modifier.systemBarsPadding())
+        {
+            DefaultScreenHead("Редактирование", arrowBackAction = onClickBack)
         }
 
     }
@@ -163,22 +183,34 @@ fun SubjectScreen(
 
 @Composable
 fun ThingUnderTheTable(
-    percentage: Int
+    percentage: Int,
+    onTurnEditorMode: () -> Unit
 ) {
 
-    Box() {
+    Box(
+        modifier = Modifier.height((56 + 56).dp).fillMaxWidth()
+    ) {
 
         Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            modifier = Modifier.fillMaxSize(),
+            verticalAlignment = Alignment.CenterVertically
         ) {
+
             Text(
-                text = "Процент выполнения: $percentage%",
+                text = "Сделано: $percentage%",
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold
             )
+
+            Button(
+                onClick = onTurnEditorMode
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Edit,
+                    contentDescription = null
+                )
+            }
         }
 
     }
@@ -329,25 +361,6 @@ fun ThingAboveOneLine(
             }
         }
 
-        if (task.status2 != NOT_ACTIVE) {
-            Box(
-                modifier = Modifier
-                    .width(DEFAULT_BOX_WIDTH)
-                    .background(
-                        color = MaterialTheme.colorScheme.primary,
-                        shape = RoundedCornerShape(CORNER_DEGREE)
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "Оценка",
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onPrimary
-                )
-            }
-        }
-
-
         Box(
             modifier = Modifier
                 .width(RESULT_BOX_WIDTH)
@@ -456,12 +469,6 @@ fun OneLine(
                 task.status3,
                 task.status4,
                 onStatusChange = { num, st -> onChangedStatus(num, st, task.id) }
-            )
-            GradeBox(
-                task.grade,
-                onChangedGrade = {
-                        newGrade -> onChangedGrade(newGrade, task.id)
-                }
             )
         }
         ResultBox(
@@ -723,179 +730,6 @@ fun quickChangeIntGrade(stringGrade: String): String {
         "5" -> "5"
         else -> "0"
 
-    }
-}
-
-@Composable
-fun DialogWindowForGrade(
-    stringInHead: String,
-    stringInField: String,
-    stringFromBox: String,
-    onCloseDialog: () -> Unit,
-    onChangedData: (Int) -> Unit
-) {
-
-    var rememberedValue by remember { mutableStateOf(stringFromBox) }
-    var rememberedValueString by remember { mutableStateOf("Незачет") }
-    var menuIsOpen by remember { mutableStateOf(false) }
-
-    Dialog(
-        onCloseDialog
-    ) {
-
-        Card {
-
-            Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-
-                Text(stringInHead)
-
-                Column() {
-
-                    OutlinedTextField(
-                        value = rememberedValueString,
-                        onValueChange = { newValue ->
-                            rememberedValueString = newValue
-                        },
-                        label = { Text(stringInField) },
-                        trailingIcon = {
-                            IconButton(
-                                onClick = { menuIsOpen = true }
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.ArrowDropDown,
-                                    contentDescription = null
-                                )
-                            }
-                        }
-                    )
-
-                    DropdownMenu(
-                        onDismissRequest = { menuIsOpen = false },
-                        expanded = menuIsOpen
-                    ) {
-
-                        DropdownMenuItem(
-                            onClick = {
-                                rememberedValueString = "Незачет"
-                                menuIsOpen = false
-                            },
-                            text = {Text("Незачет")}
-                        )
-
-                        DropdownMenuItem(
-                            onClick = {
-                                rememberedValueString = "Зачет"
-                                menuIsOpen = false
-                            },
-                            text = {Text("Зачет")}
-                        )
-
-                        DropdownMenuItem(
-                            onClick = {
-                                rememberedValueString = "2"
-                                menuIsOpen = false
-                            },
-                            text = {Text("2")}
-                        )
-
-                        DropdownMenuItem(
-                            onClick = {
-                                rememberedValueString = "3"
-                                menuIsOpen = false
-                            },
-                            text = {Text("3")}
-                        )
-
-                        DropdownMenuItem(
-                            onClick = {
-                                rememberedValueString = "4"
-                                menuIsOpen = false
-                            },
-                            text = {Text("4")}
-                        )
-
-                        DropdownMenuItem(
-                            onClick = {
-                                rememberedValueString = "5"
-                                menuIsOpen = false
-                            },
-                            text = {Text("5")}
-                        )
-
-                    }
-
-                }
-
-                Row() {
-                    Button(
-                        onClick = {
-                            rememberedValue = quickChangeIntGrade(rememberedValueString)
-                            onChangedData(rememberedValue.toInt())
-                            Log.i("\uD83D\uDFE2LabFlow | Change Grade", "Строковая оценка: $rememberedValueString; числовая оценка: $rememberedValue")
-                        }
-                    ) {
-                        Text("Изменить")
-                    }
-                    TextButton(
-                        onClick = { onCloseDialog() }
-                    ) {
-                        Text("Отмена")
-                    }
-                }
-
-            }
-
-        }
-
-    }
-
-}
-
-
-
-@Composable
-fun GradeBox(
-    status: Int,
-    onChangedGrade: (Int) -> Unit
-) {
-    var dialogIsActive by remember { mutableStateOf(false) }
-
-    Box(
-        modifier = Modifier
-            .height(DEFAULT_BOX_HEIGHT)
-            .width(DEFAULT_BOX_WIDTH)
-            .background(
-                shape = RoundedCornerShape(CORNER_DEGREE),
-                color = MaterialTheme.colorScheme.onPrimary
-            )
-            .clickable(onClick = { dialogIsActive = true })
-            .border(
-                width = BOX_BORDER_WIDTH,
-                color = MaterialTheme.colorScheme.primary,
-                shape = RoundedCornerShape(CORNER_DEGREE)
-            ),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            whatToShowInGrade(status),
-            color = MaterialTheme.colorScheme.primary,
-            fontSize = 26.sp
-        )
-    }
-
-    if (dialogIsActive) {
-        DialogWindowForGrade(
-            "Оценка лабораторной",
-            "Оценка",
-            status.toString(),
-            onCloseDialog = { dialogIsActive = false },
-            onChangedData = { newValue -> onChangedGrade(newValue)
-                dialogIsActive = false
-            }
-        )
     }
 }
 

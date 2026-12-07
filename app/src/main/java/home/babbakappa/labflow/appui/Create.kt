@@ -47,8 +47,12 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
@@ -98,8 +102,7 @@ fun CreationForm(
 ) {
 
     Box(modifier = Modifier
-        .fillMaxWidth()
-        .fillMaxHeight(0.7f),
+        .fillMaxWidth(),
         contentAlignment = Alignment.Center
     ) {
 
@@ -125,33 +128,58 @@ fun TextFields(
     var labCount by remember { mutableStateOf("") }
     var statusCount by remember { mutableStateOf("") }
     var selectedOption by remember { mutableStateOf("") }
-    var expandedMenu by remember { mutableStateOf(false) }
 
     Column(
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.Top),
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.fillMaxSize()
     ) {
 
-        OutlinedTextField(
+        TextField(
             value = currentSubjectName,
             onValueChange = { currentSubjectName = it },
-            label = { Text("Название предмета") },
-            modifier = Modifier.fillMaxWidth(0.8f)
+            label = {
+                Text(
+                "Название предмета",
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+                )
+            },
+            modifier = Modifier.fillMaxWidth(0.8f),
+            shape = RoundedCornerShape(INPUT_FIELD_SHAPE),
+            colors = TextFieldDefaults.colors(
+                focusedIndicatorColor = Color.Transparent,
+                unfocusedIndicatorColor = Color.Transparent,
+                disabledIndicatorColor = Color.Transparent,
+                errorIndicatorColor = Color.Transparent
+            )
         )
 
-        OutlinedTextField(
+        TextField(
             value = labCount,
             onValueChange = {
                 if (it.isEmpty() || it.isDigitsOnly()) {
                     labCount = it
                 }
             },
-            label = { Text("Количество лабораторных") },
-            modifier = Modifier.fillMaxWidth(0.8f)
+            label = {
+                Text(
+                    "Количество лабораторных",
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            },
+            modifier = Modifier.fillMaxWidth(0.8f),
+            shape = RoundedCornerShape(INPUT_FIELD_SHAPE),
+            colors = TextFieldDefaults.colors(
+                focusedIndicatorColor = Color.Transparent,
+                unfocusedIndicatorColor = Color.Transparent,
+                disabledIndicatorColor = Color.Transparent,
+                errorIndicatorColor = Color.Transparent
+            )
         )
 
-        OutlinedTextField(
+        TextField(
             value = statusCount,
             onValueChange = {
                 if (it.isEmpty() || it.isDigitsOnly()) {
@@ -163,65 +191,22 @@ fun TextFields(
                     }
                 }
             },
-            label = { Text("Количество этапов (не более 4)") },
-            modifier = Modifier.fillMaxWidth(0.8f)
-        )
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-
-            Column {
-
-                OutlinedTextField(
-                    value = selectedOption,
-                    onValueChange = {
-                        selectedOption = it
-                    },
-                    label = { Text("Оценка/Зачёт") },
-                    readOnly = true,
-                    modifier = Modifier.fillMaxWidth(0.8f),
-                    trailingIcon = {
-
-                        IconButton(
-                            onClick = {
-                                expandedMenu = true
-                            }
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.ArrowDropDown,
-                                contentDescription = null
-                            )
-                        }
-
-                    }
+            label = {
+                Text(
+                    "Количество этапов (не более 4)",
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
-
-                DropdownMenu(
-                    expanded = expandedMenu,
-                    onDismissRequest = {
-                        expandedMenu = false
-                    }
-                ) {
-                    DropdownMenuItem(
-                        onClick = {
-                            selectedOption = GRADES
-                            expandedMenu = false
-                        },
-                        text = { Text(GRADES) }
-                    )
-                    DropdownMenuItem(
-                        onClick = {
-                            selectedOption = PASSES
-                            expandedMenu = false
-                        },
-                        text = { Text(PASSES) }
-                    )
-                }
-
-            }
-
-        }
+            },
+            modifier = Modifier.fillMaxWidth(0.8f),
+            shape = RoundedCornerShape(INPUT_FIELD_SHAPE),
+            colors = TextFieldDefaults.colors(
+                focusedIndicatorColor = Color.Transparent,
+                unfocusedIndicatorColor = Color.Transparent,
+                disabledIndicatorColor = Color.Transparent,
+                errorIndicatorColor = Color.Transparent
+            )
+        )
 
         Button(
             onClick = {
@@ -229,7 +214,6 @@ fun TextFields(
                     currentSubjectName.isEmpty()
                     || labCount.isEmpty()
                     || statusCount.isEmpty()
-                    || selectedOption.isEmpty()
                     )
                 {
                     onShowWarning()

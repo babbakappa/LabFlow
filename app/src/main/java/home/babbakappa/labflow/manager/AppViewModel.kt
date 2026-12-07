@@ -1,10 +1,10 @@
 package home.babbakappa.labflow.manager
 
 import android.content.Context
+import android.net.Uri
 import android.util.Log
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import home.babbakappa.labflow.database.database.DatabaseDAO
 import home.babbakappa.labflow.database.database.GRADES
@@ -13,6 +13,8 @@ import home.babbakappa.labflow.database.database.NOT_DONE
 import home.babbakappa.labflow.database.database.NO_GRADE
 import home.babbakappa.labflow.database.database.NO_PASS
 import home.babbakappa.labflow.database.database.TaskEntity
+import home.babbakappa.labflow.tools.exportTasksToCsv
+import home.babbakappa.labflow.tools.importTasksFromCsv
 import home.babbakappa.labflow.tools.readHeadersForSubject
 import home.babbakappa.labflow.tools.writeHeadersForSubject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -21,10 +23,16 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
 class AppViewModel(private val db: DatabaseDAO) : ViewModel() {
@@ -193,4 +201,40 @@ class AppViewModel(private val db: DatabaseDAO) : ViewModel() {
         }
     }
 
+    fun changeSubjectName(oldName: String, newName: String) {
+
+        viewModelScope.launch {
+            db.changeSubjectName(oldName, newName)
+        }
+
+    }
+
+    fun exportDatabaseToCsv(context: Context) {
+        viewModelScope.launch {
+            val allTasks = db.getAllTasks().first()
+            if (allTasks.isEmpty()) {
+                return@launch
+            }
+            exportTasksToCsv(context, allTasks)
+            showToast("Данные экспортированы в загрузки")
+        }
+    }
+
+    fun importDatabaseFromCsv(context: Context, uri: Uri) {
+        viewModelScope.launch {
+            val importedTasks = importTasksFromCsv(context, uri)
+            if (importedTasks.isNotEmpty()) {
+                db.addTasks(importedTasks)
+            }
+        }
+    }
+
+    private val _toastChannel = Channel<String>(Channel.BUFFERED)
+    val toastFlow = _toastChannel.receiveAsFlow()
+
+    private fun showToast(message: String) {
+        viewModelScope.launch {
+            _toastChannel.send(message)
+        }
+    }
 }
