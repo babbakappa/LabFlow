@@ -243,4 +243,10 @@ class AppViewModel(private val db: DatabaseDAO) : ViewModel() {
             db.deleteRecordByID(id)
         }
     }
+
+    fun addLab(lab: TaskEntity) {
+        viewModelScope.launch {
+            db.addTask(lab)
+        }
+    }
 }

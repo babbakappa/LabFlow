@@ -23,6 +23,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
@@ -59,6 +60,7 @@ import androidx.compose.ui.window.Dialog
 import home.babbakappa.labflow.database.database.DONE
 import home.babbakappa.labflow.database.database.NOT_ACTIVE
 import home.babbakappa.labflow.database.database.NOT_DONE
+import home.babbakappa.labflow.database.database.NO_PASS
 import home.babbakappa.labflow.database.database.TaskEntity
 import home.babbakappa.labflow.tools.verifyToPlaceStepInUI
 import home.babbakappa.labflow.tools.whatToShowInGrade
@@ -78,7 +80,8 @@ fun SubjectScreen(
     onChangedResult: (Boolean, Long) -> Unit,
     currentHeaders: List<String>,
     onChangeHeaders: (List<String>) -> Unit,
-    onDeleteOneLab: (Long) -> Unit
+    onDeleteOneLab: (Long) -> Unit,
+    onAddNewLab: (TaskEntity) -> Unit
 ) {
 
     val scrollStateHorizontal = rememberScrollState()
@@ -142,7 +145,8 @@ fun SubjectScreen(
                                 onChangedResult = onChangedResult,
                                 onDeleteOneLab = {
                                     id -> onDeleteOneLab(id)
-                                }
+                                },
+                                modifier = Modifier.animateItem()
                             )
                         }
                     }
@@ -150,7 +154,23 @@ fun SubjectScreen(
                 }
             }
 
-            ThingUnderTheTable(percentage)
+            ThingUnderTheTable(
+                percentage,
+                onAddNewLab = {
+                    val formedLab = TaskEntity(
+                        subjectName = currentTasks.first().subjectName,
+                        labNumber = "",
+                        labTopic = "",
+                        status1 = if (currentTasks.first().status1 == DONE) NOT_DONE else currentTasks.first().status1,
+                        status2 = if (currentTasks.first().status2 == DONE) NOT_DONE else currentTasks.first().status2,
+                        status3 = if (currentTasks.first().status3 == DONE) NOT_DONE else currentTasks.first().status3,
+                        status4 = if (currentTasks.first().status4 == DONE) NOT_DONE else currentTasks.first().status4,
+                        grade = NO_PASS,
+                        done = false
+                    )
+                    onAddNewLab(formedLab)
+                }
+            )
 
         }
 
@@ -160,7 +180,8 @@ fun SubjectScreen(
 
 @Composable
 fun ThingUnderTheTable(
-    percentage: Int
+    percentage: Int,
+    onAddNewLab: () -> Unit
 ) {
 
     Box(
@@ -178,6 +199,15 @@ fun ThingUnderTheTable(
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold
             )
+
+            Button(
+                onClick = onAddNewLab
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = null
+                )
+            }
         }
 
     }
@@ -413,13 +443,15 @@ fun OneLine(
     onChangedDescription: (String, Long) -> Unit,
     onChangedGrade: (Int, Long) -> Unit,
     onChangedResult: (Boolean, Long) -> Unit,
-    onDeleteOneLab: (Long) -> Unit
+    onDeleteOneLab: (Long) -> Unit,
+    modifier: Modifier = Modifier
 ) {
 
     var confirmDialogActive by remember { mutableStateOf(false) }
 
     Row(
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = modifier
     ) {
 
         BoxLabNumber(
@@ -503,7 +535,7 @@ fun SubjectConfirmDeleteScreen(
                     horizontalArrangement = Arrangement.End
                 ) {
 
-                    IconButton(
+                    TextButton(
                         onClick = onDismiss
                     ) {
                         Text("Отмена")

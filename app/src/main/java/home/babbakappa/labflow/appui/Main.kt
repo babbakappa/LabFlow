@@ -124,6 +124,9 @@ fun MainHub(vm: AppViewModel, onCloseApp: () -> Unit) {
                 },
                 onDeleteOneLab = {
                     id -> vm.deleteLabByID(id)
+                },
+                onAddNewLab = {
+                    formedLab -> vm.addLab(formedLab)
                 }
             )
         }
