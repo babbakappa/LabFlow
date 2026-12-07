@@ -237,4 +237,10 @@ class AppViewModel(private val db: DatabaseDAO) : ViewModel() {
             _toastChannel.send(message)
         }
     }
+
+    fun deleteLabByID(id: Long) {
+        viewModelScope.launch {
+            db.deleteRecordByID(id)
+        }
+    }
 }

@@ -63,4 +63,6 @@ interface DatabaseDAO {
     @Query("UPDATE tasks SET subject_name = :newName WHERE subject_name = :oldName")
     fun changeSubjectName(oldName: String, newName: String)
 
+    @Query("DELETE FROM tasks WHERE id = :id")
+    suspend fun deleteRecordByID(id: Long)
 }

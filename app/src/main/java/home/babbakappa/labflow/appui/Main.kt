@@ -121,6 +121,9 @@ fun MainHub(vm: AppViewModel, onCloseApp: () -> Unit) {
                 currentHeaders,
                 onChangeHeaders = {
                         newList -> vm.changeSubjectHeaders(newList)
+                },
+                onDeleteOneLab = {
+                    id -> vm.deleteLabByID(id)
                 }
             )
         }

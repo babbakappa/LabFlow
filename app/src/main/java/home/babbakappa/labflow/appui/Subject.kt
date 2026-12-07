@@ -26,8 +26,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.DropdownMenu
@@ -75,7 +77,8 @@ fun SubjectScreen(
     doneCount: Int,
     onChangedResult: (Boolean, Long) -> Unit,
     currentHeaders: List<String>,
-    onChangeHeaders: (List<String>) -> Unit
+    onChangeHeaders: (List<String>) -> Unit,
+    onDeleteOneLab: (Long) -> Unit
 ) {
 
     val scrollStateHorizontal = rememberScrollState()
@@ -90,101 +93,74 @@ fun SubjectScreen(
         }
     }
 
-    var editorMode by remember { mutableStateOf(false) }
-
-    if (!editorMode) {
-        Surface(
-            modifier = Modifier
-                .fillMaxSize()
+    Surface(
+        modifier = Modifier
+            .fillMaxSize()
+    ) {
+        Column(
+            modifier = Modifier.systemBarsPadding()
         ) {
-            Column(
-                modifier = Modifier.systemBarsPadding()
+
+            DefaultScreenHead(
+                subjectName,
+                onClickBack,
+            )
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .fillMaxHeight(0.9f)
+                    .horizontalScroll(scrollStateHorizontal)
+                    .padding(horizontal = 16.dp)
+                    .weight(1f)
             ) {
+                Column(modifier = Modifier.fillMaxHeight()) {
+                    // Шапка таблицы
+                    currentTasks.firstOrNull()?.let { firstTask ->
+                        ThingAboveOneLine(
+                            task = firstTask,
+                            currentHeaders = currentHeaders,
+                            onChangedHeaders = { newList -> onChangeHeaders(newList) }
+                        )
+                    }
 
-                DefaultScreenHead(
-                    subjectName,
-                    onClickBack,
-                )
+                    // Отступ между шапкой и контентом таблицы
+                    Box(modifier = Modifier.height(8.dp))
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .fillMaxHeight(0.9f)
-                        .horizontalScroll(scrollStateHorizontal)
-                        .padding(horizontal = 16.dp)
-                        .weight(1f)
-                ) {
-                    Column(modifier = Modifier.fillMaxHeight()) {
-                        // Шапка таблицы
-                        currentTasks.firstOrNull()?.let { firstTask ->
-                            ThingAboveOneLine(
-                                task = firstTask,
-                                currentHeaders = currentHeaders,
-                                onChangedHeaders = { newList -> onChangeHeaders(newList) }
+                    // Строки таблицы
+                    LazyColumn(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        items(currentTasks) { task ->
+                            OneLine(
+                                task,
+                                onChangedStatus = onChangedStatus,
+                                onChangedNumber = onChangedNumber,
+                                onChangedDescription = onChangedDescription,
+                                onChangedGrade = onChangedGrade,
+                                onChangedResult = onChangedResult,
+                                onDeleteOneLab = {
+                                    id -> onDeleteOneLab(id)
+                                }
                             )
                         }
-
-                        // Отступ между шапкой и контентом таблицы
-                        Box(modifier = Modifier.height(8.dp))
-
-                        // Строки таблицы
-                        LazyColumn(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(16.dp)
-                        ) {
-                            items(currentTasks) { task ->
-                                OneLine(
-                                    task,
-                                    onChangedStatus = onChangedStatus,
-                                    onChangedNumber = onChangedNumber,
-                                    onChangedDescription = onChangedDescription,
-                                    onChangedGrade = onChangedGrade,
-                                    onChangedResult = onChangedResult
-                                )
-                            }
-                        }
-
                     }
+
                 }
-
-                ThingUnderTheTable(percentage, onTurnEditorMode = { editorMode = true })
-
             }
 
-        }
-    }
-    else {
+            ThingUnderTheTable(percentage)
 
-        Editor(
-            onClickBack = onClickBack
-        )
+        }
 
     }
 
 }
-
-@Composable
-fun Editor(
-    onClickBack: () -> Unit
-) {
-    Surface(
-        modifier = Modifier.fillMaxSize()
-    ) {
-
-        Column(
-            modifier = Modifier.systemBarsPadding())
-        {
-            DefaultScreenHead("Редактирование", arrowBackAction = onClickBack)
-        }
-
-    }
-}
-
 
 @Composable
 fun ThingUnderTheTable(
-    percentage: Int,
-    onTurnEditorMode: () -> Unit
+    percentage: Int
 ) {
 
     Box(
@@ -202,15 +178,6 @@ fun ThingUnderTheTable(
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold
             )
-
-            Button(
-                onClick = onTurnEditorMode
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Edit,
-                    contentDescription = null
-                )
-            }
         }
 
     }
@@ -445,8 +412,11 @@ fun OneLine(
     onChangedNumber: (String, Long) -> Unit,
     onChangedDescription: (String, Long) -> Unit,
     onChangedGrade: (Int, Long) -> Unit,
-    onChangedResult: (Boolean, Long) -> Unit
+    onChangedResult: (Boolean, Long) -> Unit,
+    onDeleteOneLab: (Long) -> Unit
 ) {
+
+    var confirmDialogActive by remember { mutableStateOf(false) }
 
     Row(
         horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -476,8 +446,86 @@ fun OneLine(
             onValueChange = {newValue -> onChangedResult(newValue, task.id)}
         )
 
+        Button(
+            onClick = {
+                confirmDialogActive = true
+            }
+        ) {
+            Icon(
+                imageVector = Icons.Default.Delete,
+                contentDescription = null
+            )
+        }
+
     }
 
+    if (confirmDialogActive) {
+
+        SubjectConfirmDeleteScreen(
+            onDismiss = {
+                confirmDialogActive = false
+            },
+            onDeleteOneLab = {
+                onDeleteOneLab(task.id)
+            }
+        )
+
+    }
+
+}
+
+@Composable
+fun SubjectConfirmDeleteScreen(
+    onDismiss: () -> Unit,
+    onDeleteOneLab: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            modifier = modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            tonalElevation = 6.dp
+        ) {
+            Column(
+                modifier = Modifier.padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                Text(
+                    text = "Подтверждение", fontWeight = FontWeight.Bold, fontSize = 20.sp
+                )
+
+                Text(
+                    text = "Точно удалить?"
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End
+                ) {
+
+                    IconButton(
+                        onClick = onDismiss
+                    ) {
+                        Text("Отмена")
+                    }
+
+                    Button(
+                        onClick = {
+                            onDeleteOneLab()
+                            onDismiss()
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.Red,
+                            contentColor = Color.White
+                        )
+                    ) {
+                        Text("Удалить")
+                    }
+
+                }
+            }
+        }
+    }
 }
 
 @Composable
