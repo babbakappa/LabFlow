@@ -45,6 +45,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import home.babbakappa.labflow.manager.AppViewModel
 import home.babbakappa.labflow.manager.UIState
+import home.babbakappa.labflow.ui.theme.AppTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import android.net.Uri
@@ -123,10 +124,10 @@ fun MainHub(vm: AppViewModel, onCloseApp: () -> Unit) {
                         newList -> vm.changeSubjectHeaders(newList)
                 },
                 onDeleteOneLab = {
-                    id -> vm.deleteLabByID(id)
+                        id -> vm.deleteLabByID(id)
                 },
                 onAddNewLab = {
-                    formedLab -> vm.addLab(formedLab)
+                        formedLab -> vm.addLab(formedLab)
                 }
             )
         }
@@ -155,7 +156,9 @@ fun DefaultScreenHead(stringInHead: String, arrowBackAction: () -> Unit) {
     }
 
     Box(
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(AppTheme.colors.background)
     ) {
 
         Row(
@@ -173,7 +176,8 @@ fun DefaultScreenHead(stringInHead: String, arrowBackAction: () -> Unit) {
                 ) {
                     Icon(
                         imageVector = Icons.Default.ArrowBack,
-                        contentDescription = null
+                        contentDescription = null,
+                        tint = AppTheme.colors.primary
                     )
                 }
 
@@ -181,6 +185,7 @@ fun DefaultScreenHead(stringInHead: String, arrowBackAction: () -> Unit) {
                     stringInHead,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
+                    color = AppTheme.colors.textPrimary,
                     modifier = Modifier.weight(1f)
                 )
 

@@ -1,6 +1,8 @@
 package home.babbakappa.labflow.appui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,7 +25,9 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -40,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import home.babbakappa.labflow.ui.theme.AppTheme
 
 @Composable
 fun SelectScreen(
@@ -52,7 +57,9 @@ fun SelectScreen(
     onImportData: () -> Unit
 ) {
 
-    Surface {
+    Surface(
+        color = AppTheme.colors.background
+    ) {
 
         Column(
             modifier = Modifier
@@ -115,7 +122,9 @@ fun StartScreenHead(stringInHead: String, arrowBackAction: () -> Unit) {
     }
 
     Box(
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(AppTheme.colors.background)
     ) {
 
         Row(
@@ -133,7 +142,8 @@ fun StartScreenHead(stringInHead: String, arrowBackAction: () -> Unit) {
                 ) {
                     Icon(
                         imageVector = Icons.Default.ArrowBack,
-                        contentDescription = null
+                        contentDescription = null,
+                        tint = AppTheme.colors.primary
                     )
                 }
 
@@ -141,6 +151,7 @@ fun StartScreenHead(stringInHead: String, arrowBackAction: () -> Unit) {
                     stringInHead,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
+                    color = AppTheme.colors.textPrimary,
                     modifier = Modifier.weight(1f)
                 )
 
@@ -161,7 +172,10 @@ fun BottomMenuForSelect(
 ) {
 
     Box(
-        modifier = Modifier.fillMaxWidth().height(84.dp)
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(84.dp)
+            .background(AppTheme.colors.background)
     ) {
 
         Row(
@@ -171,7 +185,11 @@ fun BottomMenuForSelect(
         ) {
 
             Button(
-                onClick = onOpenCreateScreen
+                onClick = onOpenCreateScreen,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = AppTheme.colors.primary,
+                    contentColor = AppTheme.colors.onPrimary
+                )
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -185,7 +203,11 @@ fun BottomMenuForSelect(
             }
 
             Button(
-                onClick = onExport
+                onClick = onExport,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = AppTheme.colors.primaryContainer,
+                    contentColor = AppTheme.colors.primary
+                )
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -199,7 +221,11 @@ fun BottomMenuForSelect(
             }
 
             Button(
-                onClick = onImportData
+                onClick = onImportData,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = AppTheme.colors.primaryContainer,
+                    contentColor = AppTheme.colors.primary
+                )
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -226,7 +252,11 @@ fun EmptyScreen() {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        Text("Нет предметов", fontSize = 18.sp)
+        Text(
+            "Нет предметов",
+            fontSize = 18.sp,
+            color = AppTheme.colors.textSecondary
+        )
 
     }
 
@@ -242,8 +272,14 @@ fun SubjectItem(
 
     var menuIsOpened by remember { mutableStateOf(false) }
 
-    Card(modifier = modifier,
-        shape = RoundedCornerShape(16.dp)
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = AppTheme.colors.surface,
+            contentColor = AppTheme.colors.textPrimary
+        ),
+        border = BorderStroke(1.dp, AppTheme.colors.gridBorder)
     ) {
 
         Row (
@@ -252,7 +288,13 @@ fun SubjectItem(
             modifier = Modifier.padding(16.dp)
         ) {
 
-            Text(name, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            Text(
+                name,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                color = AppTheme.colors.textPrimary,
+                modifier = Modifier.weight(1f)
+            )
 
             Column()
             {
@@ -261,7 +303,8 @@ fun SubjectItem(
                 ) {
                     Icon(
                         imageVector = Icons.Default.MoreVert,
-                        contentDescription = null
+                        contentDescription = null,
+                        tint = AppTheme.colors.textSecondary
                     )
                 }
                 ThreeDotsMenu(
@@ -292,22 +335,24 @@ fun ThreeDotsMenu(
     DropdownMenu(
         expanded = openedMenu,
         onDismissRequest = onClose,
-        shape = RoundedCornerShape(MENU_CORNER_SHAPE)
+        shape = RoundedCornerShape(MENU_CORNER_SHAPE),
+        containerColor = AppTheme.colors.surface
     ) {
-
         DropdownMenuItem(
             text = {
-                Text("Удалить")
+                Text(
+                    "Удалить",
+                    color = AppTheme.colors.error
+                )
             },
             onClick = onDeleteSubject,
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Delete,
-                    contentDescription = null
+                    contentDescription = null,
+                    tint = AppTheme.colors.error
                 )
             }
         )
-
     }
-
 }

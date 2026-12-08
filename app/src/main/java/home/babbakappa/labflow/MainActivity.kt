@@ -8,7 +8,7 @@ import androidx.activity.viewModels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import home.babbakappa.labflow.appui.MainHub
-import home.babbakappa.labflow.database.database.AppDatabase
+import home.babbakappa.labflow.database.AppDatabase
 import home.babbakappa.labflow.manager.AppViewModel
 import home.babbakappa.labflow.ui.theme.LabFlowTheme
 

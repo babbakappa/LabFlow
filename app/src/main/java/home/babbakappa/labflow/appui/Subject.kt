@@ -1,6 +1,7 @@
 package home.babbakappa.labflow.appui
 
 import android.util.Log
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -32,6 +33,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -39,6 +41,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -66,6 +69,7 @@ import home.babbakappa.labflow.tools.verifyToPlaceStepInUI
 import home.babbakappa.labflow.tools.whatToShowInGrade
 import home.babbakappa.labflow.tools.whatToShowInResult
 import home.babbakappa.labflow.tools.whatToShowInStep
+import home.babbakappa.labflow.ui.theme.AppTheme
 
 @Composable
 fun SubjectScreen(
@@ -98,7 +102,8 @@ fun SubjectScreen(
 
     Surface(
         modifier = Modifier
-            .fillMaxSize()
+            .fillMaxSize(),
+        color = AppTheme.colors.background
     ) {
         Column(
             modifier = Modifier.systemBarsPadding()
@@ -108,7 +113,6 @@ fun SubjectScreen(
                 subjectName,
                 onClickBack,
             )
-
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -144,7 +148,7 @@ fun SubjectScreen(
                                 onChangedGrade = onChangedGrade,
                                 onChangedResult = onChangedResult,
                                 onDeleteOneLab = {
-                                    id -> onDeleteOneLab(id)
+                                        id -> onDeleteOneLab(id)
                                 },
                                 modifier = Modifier.animateItem()
                             )
@@ -185,7 +189,10 @@ fun ThingUnderTheTable(
 ) {
 
     Box(
-        modifier = Modifier.height((56 + 56).dp).fillMaxWidth()
+        modifier = Modifier
+            .height((56 + 56).dp)
+            .fillMaxWidth()
+            .background(AppTheme.colors.background)
     ) {
 
         Row(
@@ -197,11 +204,16 @@ fun ThingUnderTheTable(
             Text(
                 text = "Сделано: $percentage%",
                 fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold
+                fontWeight = FontWeight.SemiBold,
+                color = AppTheme.colors.textPrimary
             )
 
             Button(
-                onClick = onAddNewLab
+                onClick = onAddNewLab,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = AppTheme.colors.primary,
+                    contentColor = AppTheme.colors.onPrimary
+                )
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
@@ -214,7 +226,6 @@ fun ThingUnderTheTable(
 
 
 }
-
 
 @Composable
 fun ThingAboveOneLine(
@@ -247,7 +258,7 @@ fun ThingAboveOneLine(
             modifier = Modifier
                 .width(DEFAULT_BOX_WIDTH)
                 .background(
-                    color = MaterialTheme.colorScheme.primary,
+                    color = AppTheme.colors.primary,
                     shape = RoundedCornerShape(CORNER_DEGREE)
                 ),
             contentAlignment = Alignment.Center
@@ -255,14 +266,13 @@ fun ThingAboveOneLine(
             Text(
                 text = "№",
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimary
+                color = AppTheme.colors.onPrimary
             )
         }
-
         Box(
             modifier = Modifier
                 .background(
-                    color = MaterialTheme.colorScheme.primary,
+                    color = AppTheme.colors.primary,
                     shape = RoundedCornerShape(CORNER_DEGREE)
                 )
                 .width(DESCRIPTION_BOX_WIDTH),
@@ -271,16 +281,15 @@ fun ThingAboveOneLine(
             Text(
                 text = "Тема",
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimary
+                color = AppTheme.colors.onPrimary
             )
         }
-
         if (task.status2 != NOT_ACTIVE) {
             Box(
                 modifier = Modifier
                     .width(DEFAULT_BOX_WIDTH)
                     .background(
-                        color = MaterialTheme.colorScheme.primary,
+                        color = AppTheme.colors.primary,
                         shape = RoundedCornerShape(CORNER_DEGREE)
                     ),
                 contentAlignment = Alignment.Center
@@ -290,18 +299,16 @@ fun ThingAboveOneLine(
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
                         .clickable { firstDialogIsOpen = true },
-                    color = MaterialTheme.colorScheme.onPrimary
+                    color = AppTheme.colors.onPrimary
                 )
             }
         }
-
         if (task.status2 != NOT_ACTIVE) {
-
             Box(
                 modifier = Modifier
                     .width(DEFAULT_BOX_WIDTH)
                     .background(
-                        color = MaterialTheme.colorScheme.primary,
+                        color = AppTheme.colors.primary,
                         shape = RoundedCornerShape(CORNER_DEGREE)
                     ),
                 contentAlignment = Alignment.Center
@@ -311,17 +318,16 @@ fun ThingAboveOneLine(
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
                         .clickable { secondDialogIsOpen = true },
-                    color = MaterialTheme.colorScheme.onPrimary
+                    color = AppTheme.colors.onPrimary
                 )
             }
         }
         if (task.status3 != NOT_ACTIVE) {
-
             Box(
                 modifier = Modifier
                     .width(DEFAULT_BOX_WIDTH)
                     .background(
-                        color = MaterialTheme.colorScheme.primary,
+                        color = AppTheme.colors.primary,
                         shape = RoundedCornerShape(CORNER_DEGREE)
                     ),
                 contentAlignment = Alignment.Center
@@ -331,19 +337,16 @@ fun ThingAboveOneLine(
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
                         .clickable { thirdDialogIsOpen = true },
-                    color = MaterialTheme.colorScheme.onPrimary
+                    color = AppTheme.colors.onPrimary
                 )
             }
-
-
         }
         if (task.status4 != NOT_ACTIVE)  {
-
             Box(
                 modifier = Modifier
                     .width(DEFAULT_BOX_WIDTH)
                     .background(
-                        color = MaterialTheme.colorScheme.primary,
+                        color = AppTheme.colors.primary,
                         shape = RoundedCornerShape(CORNER_DEGREE)
                     ),
                 contentAlignment = Alignment.Center
@@ -353,16 +356,15 @@ fun ThingAboveOneLine(
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
                         .clickable { fourthDialogIsOpen = true },
-                    color = MaterialTheme.colorScheme.onPrimary
+                    color = AppTheme.colors.onPrimary
                 )
             }
         }
-
         Box(
             modifier = Modifier
                 .width(RESULT_BOX_WIDTH)
                 .background(
-                    color = MaterialTheme.colorScheme.primary,
+                    color = AppTheme.colors.primary,
                     shape = RoundedCornerShape(CORNER_DEGREE)
                 ),
             contentAlignment = Alignment.Center
@@ -370,11 +372,10 @@ fun ThingAboveOneLine(
             Text(
                 text = "Результат",
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimary
+                color = AppTheme.colors.onPrimary
             )
         }
     }
-
     if (firstDialogIsOpen) {
         DefaultDialogWindow(
             "Первый шаг",
@@ -382,14 +383,12 @@ fun ThingAboveOneLine(
             headers[0],
             onCloseDialog = {firstDialogIsOpen = false},
             onChangedData = {
-                newValue -> headers[0] = newValue
+                    newValue -> headers[0] = newValue
                 onChangedHeaders(headers.toList())
-
                 firstDialogIsOpen = false
             }
         )
     }
-
     if (secondDialogIsOpen) {
         DefaultDialogWindow(
             "Второй шаг",
@@ -403,7 +402,6 @@ fun ThingAboveOneLine(
             }
         )
     }
-
     if (thirdDialogIsOpen) {
         DefaultDialogWindow(
             "Третий шаг",
@@ -417,7 +415,6 @@ fun ThingAboveOneLine(
             }
         )
     }
-
     if (fourthDialogIsOpen) {
         DefaultDialogWindow(
             "Четвертый шаг",
@@ -431,10 +428,7 @@ fun ThingAboveOneLine(
             }
         )
     }
-
 }
-
-
 @Composable
 fun OneLine(
     task: TaskEntity,
@@ -446,18 +440,15 @@ fun OneLine(
     onDeleteOneLab: (Long) -> Unit,
     modifier: Modifier = Modifier
 ) {
-
     var confirmDialogActive by remember { mutableStateOf(false) }
-
     Row(
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         modifier = modifier
     ) {
-
         BoxLabNumber(
             task.labNumber,
             onChangedNumber = {
-                newValue -> onChangedNumber(newValue, task.id)
+                    newValue -> onChangedNumber(newValue, task.id)
             }
         )
         BoxLabDescription(
@@ -477,22 +468,23 @@ fun OneLine(
             task.done,
             onValueChange = {newValue -> onChangedResult(newValue, task.id)}
         )
-
         Button(
             onClick = {
                 confirmDialogActive = true
-            }
+            },
+            colors = ButtonDefaults.buttonColors(
+                containerColor = AppTheme.colors.surface,
+                contentColor = AppTheme.colors.error
+            ),
+            border = BorderStroke(1.dp, AppTheme.colors.gridBorder)
         ) {
             Icon(
                 imageVector = Icons.Default.Delete,
                 contentDescription = null
             )
         }
-
     }
-
     if (confirmDialogActive) {
-
         SubjectConfirmDeleteScreen(
             onDismiss = {
                 confirmDialogActive = false
@@ -501,11 +493,8 @@ fun OneLine(
                 onDeleteOneLab(task.id)
             }
         )
-
     }
-
 }
-
 @Composable
 fun SubjectConfirmDeleteScreen(
     onDismiss: () -> Unit,
@@ -516,6 +505,8 @@ fun SubjectConfirmDeleteScreen(
         Surface(
             modifier = modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
+            color = AppTheme.colors.surface,
+            border = BorderStroke(1.dp, AppTheme.colors.gridBorder),
             tonalElevation = 6.dp
         ) {
             Column(
@@ -523,57 +514,56 @@ fun SubjectConfirmDeleteScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 Text(
-                    text = "Подтверждение", fontWeight = FontWeight.Bold, fontSize = 20.sp
+                    text = "Подтверждение",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 20.sp,
+                    color = AppTheme.colors.textPrimary
                 )
-
                 Text(
-                    text = "Точно удалить?"
+                    text = "Точно удалить?",
+                    color = AppTheme.colors.textSecondary
                 )
-
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End
                 ) {
-
                     TextButton(
-                        onClick = onDismiss
+                        onClick = onDismiss,
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = AppTheme.colors.textSecondary
+                        )
                     ) {
                         Text("Отмена")
                     }
-
                     Button(
                         onClick = {
                             onDeleteOneLab()
                             onDismiss()
                         },
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.Red,
-                            contentColor = Color.White
+                            containerColor = AppTheme.colors.error,
+                            contentColor = AppTheme.colors.onPrimary
                         )
                     ) {
                         Text("Удалить")
                     }
-
                 }
             }
         }
     }
 }
-
 @Composable
 fun BoxLabNumber(
     number: String,
     onChangedNumber: (String) -> Unit
 ) {
-
     var dialogIsActive by remember { mutableStateOf(false) }
-
     Box(
         modifier = Modifier
             .height(DEFAULT_BOX_HEIGHT)
             .width(DEFAULT_BOX_WIDTH)
             .background(
-                color = MaterialTheme.colorScheme.onPrimary,
+                color = AppTheme.colors.surface,
                 shape = RoundedCornerShape(CORNER_DEGREE)
             )
             .clickable(
@@ -583,18 +573,18 @@ fun BoxLabNumber(
             )
             .border(
                 width = BOX_BORDER_WIDTH,
-                color = MaterialTheme.colorScheme.primary,
+                color = AppTheme.colors.gridBorder,
                 shape = RoundedCornerShape(CORNER_DEGREE)
             ),
         contentAlignment = Alignment.Center
     ) {
         Text(
             number,
-            color = MaterialTheme.colorScheme.primary,
+            color = AppTheme.colors.textPrimary,
+            fontWeight = FontWeight.SemiBold,
             fontSize = 26.sp
         )
     }
-
     if (dialogIsActive) {
         DefaultDialogWindow(
             "Номер лабораторной",
@@ -607,22 +597,19 @@ fun BoxLabNumber(
         )
     }
 }
-
 @Composable
 fun BoxLabDescription(
     description: String,
     onChangedDescription: (String) -> Unit
 ) {
-
     var dialogIsActive by remember { mutableStateOf(false) }
     val scrollState = rememberScrollState()
-
     Box(
         modifier = Modifier
             .height(DESCRIPTION_BOX_HEIGHT)
             .width(DESCRIPTION_BOX_WIDTH)
             .background(
-                color = MaterialTheme.colorScheme.onPrimary,
+                color = AppTheme.colors.surface,
                 shape = RoundedCornerShape(CORNER_DEGREE)
             )
             .clickable(
@@ -630,7 +617,7 @@ fun BoxLabDescription(
             )
             .border(
                 width = BOX_BORDER_WIDTH,
-                color = MaterialTheme.colorScheme.primary,
+                color = AppTheme.colors.gridBorder,
                 shape = RoundedCornerShape(CORNER_DEGREE)
             ),
         contentAlignment = Alignment.CenterStart
@@ -641,15 +628,13 @@ fun BoxLabDescription(
                 .verticalScroll(scrollState),
             horizontalArrangement = Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically
-
         ) {
             Text(
                 description,
-                color = MaterialTheme.colorScheme.primary
+                color = AppTheme.colors.textPrimary
             )
         }
     }
-
     if (dialogIsActive) {
         DefaultDialogWindow(
             "Тема лабораторной",
@@ -661,9 +646,7 @@ fun BoxLabDescription(
             }
         )
     }
-
 }
-
 @Composable
 fun StepsStatuses(
     status1: Int,
@@ -672,16 +655,14 @@ fun StepsStatuses(
     status4: Int,
     onStatusChange: (Int, Int) -> Unit
 ) {
-
     Row(
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-
         if (verifyToPlaceStepInUI(status1)) {
             OneStepBox(
                 status1,
                 changeStatus = {
-                    newStatus -> onStatusChange(1, newStatus)
+                        newStatus -> onStatusChange(1, newStatus)
                 }
             )
         }
@@ -689,7 +670,7 @@ fun StepsStatuses(
             OneStepBox(
                 status2,
                 changeStatus = {
-                    newStatus -> onStatusChange(2, newStatus)
+                        newStatus -> onStatusChange(2, newStatus)
                 }
             )
         }
@@ -697,7 +678,7 @@ fun StepsStatuses(
             OneStepBox(
                 status3,
                 changeStatus = {
-                    newStatus -> onStatusChange(3, newStatus)
+                        newStatus -> onStatusChange(3, newStatus)
                 }
             )
         }
@@ -705,29 +686,26 @@ fun StepsStatuses(
             OneStepBox(
                 status4,
                 changeStatus = {
-                    newStatus -> onStatusChange(4, newStatus)
+                        newStatus -> onStatusChange(4, newStatus)
                 }
             )
         }
-
     }
-
-
 }
-
 @Composable
 fun OneStepBox(status: Int, changeStatus: (Int) -> Unit) {
+    val isDone = status == DONE
     Box(
         modifier = Modifier
             .height(DEFAULT_BOX_HEIGHT)
             .width(DEFAULT_BOX_WIDTH)
             .background(
                 shape = RoundedCornerShape(CORNER_DEGREE),
-                color = MaterialTheme.colorScheme.onPrimary
+                color = if (isDone) AppTheme.colors.primaryContainer else AppTheme.colors.surface
             )
             .border(
                 width = BOX_BORDER_WIDTH,
-                color = MaterialTheme.colorScheme.primary,
+                color = if (isDone) AppTheme.colors.primary else AppTheme.colors.gridBorder,
                 shape = RoundedCornerShape(CORNER_DEGREE)
             ),
         contentAlignment = Alignment.Center
@@ -739,12 +717,11 @@ fun OneStepBox(status: Int, changeStatus: (Int) -> Unit) {
                     changeStatus(if (status == NOT_DONE) DONE else NOT_DONE)
                 }
             ),
-            color = MaterialTheme.colorScheme.primary,
+            color = if (isDone) AppTheme.colors.primary else AppTheme.colors.textSecondary,
             fontSize = 34.sp
         )
     }
 }
-
 @Composable
 fun DefaultDialogWindow(
     stringInHead: String,
@@ -753,55 +730,67 @@ fun DefaultDialogWindow(
     onCloseDialog: () -> Unit,
     onChangedData: (String) -> Unit
 ) {
-
     var rememberedValue by remember { mutableStateOf(stringFromBox) }
-
     Dialog(
         onCloseDialog
     ) {
-
-        Card {
-
+        Card(
+            colors = CardDefaults.cardColors(
+                containerColor = AppTheme.colors.surface,
+                contentColor = AppTheme.colors.textPrimary
+            ),
+            border = BorderStroke(1.dp, AppTheme.colors.gridBorder)
+        ) {
             Column(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-
-                Text(stringInHead)
+                Text(
+                    stringInHead,
+                    fontWeight = FontWeight.Bold,
+                    color = AppTheme.colors.textPrimary
+                )
                 OutlinedTextField(
                     value = rememberedValue,
                     onValueChange = { newValue ->
                         rememberedValue = newValue
                     },
-                    label = { Text(stringInField) }
+                    label = { Text(stringInField) },
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = AppTheme.colors.primary,
+                        unfocusedBorderColor = AppTheme.colors.gridBorder,
+                        focusedLabelColor = AppTheme.colors.primary,
+                        unfocusedLabelColor = AppTheme.colors.textSecondary,
+                        focusedTextColor = AppTheme.colors.textPrimary,
+                        unfocusedTextColor = AppTheme.colors.textPrimary,
+                        cursorColor = AppTheme.colors.primary
+                    )
                 )
                 Row() {
-
                     Button(
-                        onClick = { onChangedData(rememberedValue) }
+                        onClick = { onChangedData(rememberedValue) },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = AppTheme.colors.primary,
+                            contentColor = AppTheme.colors.onPrimary
+                        )
                     ) {
                         Text("Изменить")
                     }
                     TextButton(
-                        onClick = { onCloseDialog() }
+                        onClick = { onCloseDialog() },
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = AppTheme.colors.textSecondary
+                        )
                     ) {
                         Text("Отмена")
                     }
-
                 }
-
-
             }
-
         }
-
     }
-
 }
-
 fun quickChangeIntGrade(stringGrade: String): String {
     return when (stringGrade) {
-
         "Незачет" -> "0"
         "Зачет" -> "1"
         "2" -> "2"
@@ -809,10 +798,8 @@ fun quickChangeIntGrade(stringGrade: String): String {
         "4" -> "4"
         "5" -> "5"
         else -> "0"
-
     }
 }
-
 @Composable
 fun ResultBox(
     status: Boolean,
@@ -824,14 +811,14 @@ fun ResultBox(
             .width(RESULT_BOX_WIDTH)
             .background(
                 shape = RoundedCornerShape(CORNER_DEGREE),
-                color = MaterialTheme.colorScheme.onPrimary
+                color = if (status) AppTheme.colors.primaryContainer else AppTheme.colors.surface
             )
             .clickable(
                 onClick = { onValueChange(!status) }
             )
             .border(
                 width = BOX_BORDER_WIDTH,
-                color = MaterialTheme.colorScheme.primary,
+                color = if (status) AppTheme.colors.primary else AppTheme.colors.gridBorder,
                 shape = RoundedCornerShape(CORNER_DEGREE)
             ),
         contentAlignment = Alignment.Center
@@ -839,7 +826,7 @@ fun ResultBox(
         Icon(
             imageVector = whatToShowInResult(status),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary
+            tint = if (status) AppTheme.colors.primary else AppTheme.colors.textSecondary
         )
     }
 }
