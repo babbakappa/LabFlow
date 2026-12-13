@@ -6,7 +6,7 @@
  * выполнения.
  * */
 
-package home.babbakappa.labflow.appui
+package home.babbakappa.labflow.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.core.text.isDigitsOnly
+import home.babbakappa.labflow.manager.INPUT_FIELD_SHAPE
 import home.babbakappa.labflow.ui.theme.AppTheme
 
 /** Экран создания предмета */

@@ -6,12 +6,9 @@ import androidx.compose.material.icons.filled.Dock
 import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.ui.graphics.vector.ImageVector
-import home.babbakappa.labflow.database.database.DONE
-import home.babbakappa.labflow.database.database.NOT_ACTIVE
-import home.babbakappa.labflow.database.database.NOT_DONE
-import home.babbakappa.labflow.database.database.NO_PASS
-import home.babbakappa.labflow.database.database.PASS
-import home.babbakappa.labflow.database.database.PASSES
+import home.babbakappa.labflow.manager.DONE
+import home.babbakappa.labflow.manager.NOT_ACTIVE
+import home.babbakappa.labflow.manager.NOT_DONE
 
 fun verifyToPlaceStepInUI(status: Int): Boolean {
     return when (status) {
@@ -37,22 +34,6 @@ fun whatToShowInResult(status: Boolean): ImageVector {
 
         false -> Icons.Default.Close
         true -> Icons.Default.Done
-
-    }
-
-}
-
-fun whatToShowInGrade(status: Int): String {
-
-    return when(status) {
-
-        PASS -> "ЗЧ"
-        NO_PASS -> "НЗ"
-        2 -> "2"
-        3 -> "3"
-        4 -> "4"
-        5 -> "5"
-        else -> "Error"
 
     }
 

@@ -7,11 +7,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewModelScope
 import home.babbakappa.labflow.database.database.DatabaseDAO
-import home.babbakappa.labflow.database.database.GRADES
-import home.babbakappa.labflow.database.database.NOT_ACTIVE
-import home.babbakappa.labflow.database.database.NOT_DONE
-import home.babbakappa.labflow.database.database.NO_GRADE
-import home.babbakappa.labflow.database.database.NO_PASS
 import home.babbakappa.labflow.database.database.TaskEntity
 import home.babbakappa.labflow.tools.exportTasksToCsv
 import home.babbakappa.labflow.tools.importTasksFromCsv
@@ -217,6 +212,17 @@ class AppViewModel(private val db: DatabaseDAO) : ViewModel() {
             }
             exportTasksToCsv(context, allTasks)
             showToast("Данные экспортированы в загрузки")
+        }
+    }
+
+    fun exportSubjectToCsv(context: Context, subjectName: String) {
+        viewModelScope.launch {
+            val neededSubject = db.getSubjectTasks(subjectName).first()
+            if (neededSubject.isEmpty()) {
+                return@launch
+            }
+            exportTasksToCsv(context, neededSubject)
+            showToast("${neededSubject.first().subjectName} экспортировано в загрузки")
         }
     }
 

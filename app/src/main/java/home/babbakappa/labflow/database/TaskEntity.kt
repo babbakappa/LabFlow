@@ -3,6 +3,8 @@ package home.babbakappa.labflow.database.database
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import home.babbakappa.labflow.manager.NOT_ACTIVE
+import home.babbakappa.labflow.manager.NOT_DONE
 
 @Entity(tableName = "tasks")
 data class TaskEntity(
@@ -37,17 +39,3 @@ data class TaskEntity(
     var done: Boolean
 
 )
-
-// для зачета/незачета
-val PASS = 1
-val NO_PASS = 0
-val PASSES = "Зачёт/Незачёт"
-
-// для оценок
-val NO_GRADE = 2
-val GRADES = "Оценка"
-
-// для шагов
-val NOT_ACTIVE = -1
-val NOT_DONE = 0
-val DONE = 1

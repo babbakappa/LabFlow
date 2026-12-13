@@ -1,4 +1,4 @@
-package home.babbakappa.labflow.appui
+package home.babbakappa.labflow.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -44,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import home.babbakappa.labflow.manager.MENU_CORNER_SHAPE
 import home.babbakappa.labflow.ui.theme.AppTheme
 
 @Composable
@@ -54,7 +55,8 @@ fun SelectScreen(
     onDeleteSubject: (String) -> Unit,
     onOpenCreateScreen: () -> Unit,
     onExport: () -> Unit,
-    onImportData: () -> Unit
+    onImportData: () -> Unit,
+    onExportSpecificSubject: (String) -> Unit
 ) {
 
     Surface(
@@ -95,7 +97,10 @@ fun SelectScreen(
                                     }
                                 )
                                 .padding(8.dp)
-                                .animateItem()
+                                .animateItem(),
+                            onExportSpecificSubject = {
+                                name -> onExportSpecificSubject(name)
+                            }
                         )
                     }
                 }
@@ -267,7 +272,8 @@ fun SubjectItem(
     name: String,
     onClickItem: (String) -> Unit,
     onDeleteSubject: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onExportSpecificSubject: (String) -> Unit
 ) {
 
     var menuIsOpened by remember { mutableStateOf(false) }
@@ -314,6 +320,10 @@ fun SubjectItem(
                     },
                     onClose = {
                         menuIsOpened = !menuIsOpened
+                    },
+                    onExportSpecificSubject = {
+                        menuIsOpened = !menuIsOpened
+                        onExportSpecificSubject(name)
                     }
                 )
             }
@@ -328,7 +338,8 @@ fun SubjectItem(
 fun ThreeDotsMenu(
     openedMenu: Boolean,
     onClose: () -> Unit,
-    onDeleteSubject: () -> Unit
+    onDeleteSubject: () -> Unit,
+    onExportSpecificSubject: () -> Unit
 ) {
 
 
@@ -351,6 +362,23 @@ fun ThreeDotsMenu(
                     imageVector = Icons.Default.Delete,
                     contentDescription = null,
                     tint = AppTheme.colors.error
+                )
+            }
+        )
+
+        DropdownMenuItem(
+            text = {
+                Text(
+                    "Экспорт",
+                    color = AppTheme.colors.textPrimary
+                )
+            },
+            onClick = onExportSpecificSubject,
+            leadingIcon = {
+                Icon(
+                    imageVector = Icons.Default.Download,
+                    contentDescription = null,
+                    tint = AppTheme.colors.textPrimary
                 )
             }
         )
