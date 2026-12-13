@@ -65,4 +65,7 @@ interface DatabaseDAO {
 
     @Query("DELETE FROM tasks WHERE id = :id")
     suspend fun deleteRecordByID(id: Long)
+
+    @Query("DELETE FROM tasks")
+    suspend fun deleteEntireDatabase()
 }

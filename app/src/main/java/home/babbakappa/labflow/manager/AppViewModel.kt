@@ -174,6 +174,7 @@ class AppViewModel(private val db: DatabaseDAO) : ViewModel() {
 
         viewModelScope.launch {
             db.deleteSubject(subjectName)
+            showToast("Удалили $subjectName")
         }
 
     }
@@ -231,6 +232,7 @@ class AppViewModel(private val db: DatabaseDAO) : ViewModel() {
             val importedTasks = importTasksFromCsv(context, uri)
             if (importedTasks.isNotEmpty()) {
                 db.addTasks(importedTasks)
+                showToast("Импортировано")
             }
         }
     }
@@ -253,6 +255,13 @@ class AppViewModel(private val db: DatabaseDAO) : ViewModel() {
     fun addLab(lab: TaskEntity) {
         viewModelScope.launch {
             db.addTask(lab)
+        }
+    }
+
+    fun deleteAllSubjects() {
+        viewModelScope.launch {
+            db.deleteEntireDatabase()
+            showToast("Удалены все предметы")
         }
     }
 }

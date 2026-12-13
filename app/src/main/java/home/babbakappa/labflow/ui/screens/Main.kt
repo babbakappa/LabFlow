@@ -92,6 +92,9 @@ fun MainHub(vm: AppViewModel, onCloseApp: () -> Unit) {
                 },
                 onExportSpecificSubject = {
                      name -> vm.exportSubjectToCsv(context, name)
+                },
+                onDeleteEverything = {
+                    vm.deleteAllSubjects()
                 }
             )
         }

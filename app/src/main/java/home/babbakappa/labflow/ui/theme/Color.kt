@@ -28,4 +28,5 @@ val DarkTextSecondary = Color(0xFF9BA6A0)          // Второстепенны
 
 // Системные цвета
 val ErrorRedLight = Color(0xFFBA1A1A)
-val ErrorRedDark = Color(0xFFFFB4AB)
+val ErrorRedDark = Color(0xFFBA1A1A)
+
